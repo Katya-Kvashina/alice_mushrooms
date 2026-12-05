@@ -1,0 +1,98 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://scripts/level.gd" id="level"]
+[ext_resource type="PackedScene" path="res://scenes/interface.tscn" id="ui"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/forest.png" id="base"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="player"]
+[ext_resource type="Script" path="res://scripts/hotspot.gd" id="spot"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/nightmare.png" id="nightmare"]
+[ext_resource type="Texture2D" path="res://assets/characters/cat.png" id="cat"]
+[ext_resource type="Texture2D" path="res://assets/characters/nightmare_cat.png" id="dark_cat"]
+[ext_resource type="Texture2D" path="res://assets/items/mushroom.svg" id="mushroom"]
+[ext_resource type="Texture2D" path="res://assets/items/key.svg" id="key"]
+[ext_resource type="Texture2D" path="res://assets/items/gate_closed.svg" id="gate"]
+[ext_resource type="Texture2D" path="res://assets/items/gate_open.svg" id="gate_open"]
+
+[sub_resource type="RectangleShape2D" id="ground_obstacle"]
+size = Vector2(143, 74)
+
+[node name="MushroomForest" type="Node2D"]
+script = ExtResource("level")
+zone = 1
+blocked_ground = Rect2(564, 454, 143, 74)
+nightmare_background = ExtResource("nightmare")
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(640, 360)
+scale = Vector2(1.531101, 1.531915)
+texture = ExtResource("base")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(640, 360)
+
+[node name="Obstacle" type="StaticBody2D" parent="."]
+position = Vector2(635.5, 491)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Obstacle"]
+shape = SubResource("ground_obstacle")
+
+[node name="Hotspots" type="Node2D" parent="."]
+
+[node name="HollowMushroom" type="Sprite2D" parent="Hotspots"]
+position = Vector2(352, 454)
+scale = Vector2(0.67, 0.67)
+texture = ExtResource("mushroom")
+script = ExtResource("spot")
+action = &"hollow_mushroom"
+caption = "Гриб у дупла"
+hit_size = Vector2(60, 64)
+approach = Vector2(352, 504)
+
+[node name="LogMushroom" type="Sprite2D" parent="Hotspots"]
+position = Vector2(798, 454)
+scale = Vector2(0.60, 0.60)
+texture = ExtResource("mushroom")
+script = ExtResource("spot")
+action = &"log_mushroom"
+caption = "Гриб под поваленным деревом"
+hit_size = Vector2(68, 69)
+approach = Vector2(800, 520)
+
+[node name="Cat" type="Sprite2D" parent="Hotspots"]
+position = Vector2(640, 352)
+scale = Vector2(0.28, 0.23)
+texture = ExtResource("cat")
+script = ExtResource("spot")
+action = &"cat"
+caption = "Чеширский Кот"
+hit_size = Vector2(191, 151)
+approach = Vector2(640, 552)
+alternate = ExtResource("dark_cat")
+
+[node name="Key" type="Sprite2D" parent="Hotspots"]
+position = Vector2(358, 381)
+scale = Vector2(0.60, 0.60)
+texture = ExtResource("key")
+script = ExtResource("spot")
+action = &"key"
+caption = "Ключ в дупле"
+hit_size = Vector2(72, 68)
+approach = Vector2(352, 504)
+
+[node name="Gate" type="Sprite2D" parent="Hotspots"]
+position = Vector2(1136, 375)
+scale = Vector2(1, 1)
+texture = ExtResource("gate")
+script = ExtResource("spot")
+action = &"gate"
+caption = "Ворота"
+hit_size = Vector2(179, 224)
+approach = Vector2(1136, 520)
+opened = ExtResource("gate_open")
+
+[node name="Player" parent="." instance=ExtResource("player")]
+position = Vector2(144, 584)
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Interface" parent="HUD" instance=ExtResource("ui")]

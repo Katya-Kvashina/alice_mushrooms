@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/level.gd" id="level"]
+[ext_resource type="PackedScene" path="res://scenes/interface.tscn" id="ui"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/clearing.png" id="base"]
+
+[node name="HatterClearing" type="Node2D"]
+script = ExtResource("level")
+zone = 2
+
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(640, 360)
+scale = Vector2(1.531101, 1.531915)
+texture = ExtResource("base")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(640, 360)
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Interface" parent="HUD" instance=ExtResource("ui")]

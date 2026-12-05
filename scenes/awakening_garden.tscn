@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://crt2b4ilt4g11"]
+
+[ext_resource type="Texture2D" uid="uid://cr5ies43mpkb5" path="res://assets/backgrounds/garden.png" id="base"]
+[ext_resource type="Texture2D" uid="uid://3ow6qcsmwrj0" path="res://assets/characters/caterpillar.png" id="caterpillar"]
+[ext_resource type="Script" uid="uid://cv3l8ysrynovw" path="res://scripts/level.gd" id="level"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="player"]
+[ext_resource type="Script" uid="uid://b2cjmrnvrxo18" path="res://scripts/hotspot.gd" id="spot"]
+[ext_resource type="PackedScene" path="res://scenes/interface.tscn" id="ui"]
+
+[sub_resource type="RectangleShape2D" id="ground_obstacle"]
+size = Vector2(122, 50)
+
+[node name="AwakeningGarden" type="Node2D" unique_id=104345086]
+script = ExtResource("level")
+blocked_ground = Rect2(614, 471, 122, 50)
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1073145040]
+position = Vector2(640, 360)
+scale = Vector2(1.531101, 1.531915)
+texture = ExtResource("base")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=409809326]
+position = Vector2(640, 360)
+
+[node name="Obstacle" type="StaticBody2D" parent="." unique_id=1567246439]
+position = Vector2(675, 496)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Obstacle" unique_id=442317985]
+shape = SubResource("ground_obstacle")
+
+[node name="Hotspots" type="Node2D" parent="." unique_id=198073096]
+
+[node name="Caterpillar" type="Sprite2D" parent="Hotspots" unique_id=472006379]
+position = Vector2(390, 432)
+scale = Vector2(0.205, 0.205)
+texture = ExtResource("caterpillar")
+script = ExtResource("spot")
+action = &"caterpillar"
+caption = "Гусеница"
+hit_size = Vector2(132, 112)
+approach = Vector2(400, 520)
+
+[node name="Arch" type="Sprite2D" parent="Hotspots" unique_id=1109812837]
+position = Vector2(1117, 345)
+script = ExtResource("spot")
+action = &"arch"
+caption = "Арка в Грибной лес"
+hit_size = Vector2(155, 254)
+approach = Vector2(1120, 504)
+
+[node name="Player" parent="." unique_id=601610921 instance=ExtResource("player")]
+position = Vector2(272, 584)
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=231272117]
+
+[node name="Interface" parent="HUD" unique_id=830526938 instance=ExtResource("ui")]
